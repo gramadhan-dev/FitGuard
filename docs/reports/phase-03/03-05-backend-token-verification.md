@@ -79,14 +79,17 @@ Raw output: `docs/reports/phase-03/evidence/03-05/backend-auth-tests.txt`.
 | Lockfile install | `cd backend && npm ci --no-fund --no-audit` | **exit 0** — lockfile in sync; 326 packages installed, 0 `EBADENGINE` warnings (Node 22.23.4) |
 | Resolved `@firebase/util` tree | `cd backend && npm ls @firebase/util` | **exit 0** — only `@firebase/util@1.15.3` in tree (npm `overrides` pin), no invalid/duplicate 1.15.4 copy |
 | CI workflow syntax | `js-yaml` parse of `.github/workflows/backend.yml` and `firestore-rules.yml` | valid YAML — `backend` job with 11 steps |
+| Hosted GitHub Actions run | GitHub Actions `Backend` workflow run [#1](https://github.com/gramadhan-dev/FitGuard/actions/runs/51496178033) on commit `6dff5bb` | **success** — all steps passed (`npm ci`, audit, typecheck, lint, format check, build, Auth integration tests 7/7) |
 | No secrets introduced | scan changed files for keys/tokens/service-account values; `.env.example` names/placeholders only; no `.env` created | clean |
 | No other folder referenced/read | `Select-String -Pattern "-old"` over changed source/config/docs | no matches |
 | Exposed files / hygiene | `git status --porcelain --untracked-files=all`; debug-log scan in `backend/` and `firebase/` | only intended files; no debug logs left; `dist/`, `node_modules/` ignored |
 
-**CI caveat (stated explicitly):** the GitHub Actions workflow could not be
-executed on GitHub from this local workspace (no hosted runner invocation
-available). Its YAML parsed cleanly and its exact commands were executed
-locally with exit 0; the hosted run happens on the next push/pull request.
+**CI verified on GitHub:** after the repository was pushed, GitHub Actions run
+`Backend #1` ([run 51496178033](https://github.com/gramadhan-dev/FitGuard/actions/runs/51496178033))
+completed with conclusion **success** on commit `6dff5bb`; every step passed
+(`npm ci`, `npm audit --audit-level=high`, typecheck, lint, format check, build,
+Auth integration tests 7/7). The `Firestore Rules` workflow was also green on
+the same commit.
 
 ## 5. Notes / deferred
 

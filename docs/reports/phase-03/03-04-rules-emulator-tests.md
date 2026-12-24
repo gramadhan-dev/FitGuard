@@ -80,16 +80,19 @@ Raw output: `docs/reports/phase-03/evidence/03-04/rules-tests.txt`.
 | Dependency audit | `cd firebase && npm audit --audit-level=high` | **exit 0**; `found 0 vulnerabilities` |
 | Emulator seed/verify unaffected | `cd firebase && npm run seed:emulator` | **exit 0**; `VERIFY OK — emulator tree matches DATABASE.md §1 (16 documents checked, 16 server timestamps fresh)` |
 | CI workflow syntax | parsed `.github/workflows/firestore-rules.yml` with `js-yaml` | valid; job `firestore-rules` with 8 steps |
+| Hosted GitHub Actions run | GitHub Actions `Firestore Rules` workflow run [#1](https://github.com/gramadhan-dev/FitGuard/actions/runs/51496178153) on commit `6dff5bb` | **success** — all steps passed (`npm ci`, audit, schema constant tests, Security Rules emulator tests) |
 | No secrets introduced | scan of changed files; workflow uses no `secrets.*`, no `.env`/keys/service accounts; only emulator fixture data | clean |
 | No other folder referenced or read | `Select-String` over changed source/config files; no other folder path read | no matches |
 | Exposed files / git hygiene | `git status --porcelain --untracked-files=all`; no debug logs left in `firebase/` | only intended files; `firestore-debug.log` removed |
 | Temporary scripts | `firebase/test/` contains only `rules.test.mjs`; `firebase/seed/` contains only committed seed files | clean |
 
-**CI caveat (stated explicitly):** the GitHub Actions workflow could not be
-executed on GitHub from this local workspace (no remote push / hosted runner
-invocation available here). Its YAML parsed cleanly and the exact commands it
-runs were executed locally with exit 0; the hosted run happens on the next
-push/pull request.
+**CI verified on GitHub:** after the repository was pushed, GitHub Actions run
+`Firestore Rules #1` ([run 51496178153](https://github.com/gramadhan-dev/FitGuard/actions/runs/51496178153))
+completed with conclusion **success** on commit `6dff5bb`; every step passed
+(`npm ci`, `npm audit --audit-level=high`, schema constant tests 5/5, Rules
+emulator tests 21/21). The same suites were re-run locally on 2026-12-24 after
+a clean `npm ci`: schema 5/5, seed/verify `VERIFY OK` (16 documents), Rules
+21/21, audit 0 vulnerabilities.
 
 ## 4. Notes / deferred
 
@@ -98,16 +101,18 @@ push/pull request.
   `>=22.9.0` (`firebase/package.json`). `package.json` overrides
   `@grpc/grpc-js` to `^1.14.7` (the Firebase 12 SDK pins a range containing a
   known advisory) — `npm audit` is clean and all tests pass.
-- `npm ci` emits a non-fatal `EBADENGINE` warning for transitive
+- `cd firebase && npm ci` emits a non-fatal `EBADENGINE` warning for transitive
   `@firebase/util@1.15.4` (pinned by `firebase-admin`'s
   `@firebase/database-types`), which declares Node >=24.12; install and tests
-  succeed on Node 22.23.4. Revisit when the Node baseline moves to 24.
+  succeed on Node 22.23.4. (The backend package resolves the same warning with
+  an npm override to `@firebase/util@1.15.3`; prompt 03-04 predates that.) Revisit
+  when the Node baseline moves to 24.
 - No collection/route/env-var name or contract changed, so no doc-first edit
   was required; `DATABASE.md`/`SECURITY.md`/`API.md` already specified the
   Rules contract and test requirements (`TESTING.md` already lists Rules unit
   tests + GitHub Actions CI).
-- Future prompts may add backend/Android/ML jobs to CI; the Rules workflow is
-  standalone and ready to run on push/PR.
+- Future prompts may add backend/Android/ML jobs to CI; prompt 03-05 added the
+  standalone `Backend` workflow (`.github/workflows/backend.yml`).
 
 ## 5. Files changed by this pass
 
