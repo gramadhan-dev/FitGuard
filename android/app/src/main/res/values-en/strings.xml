@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FitGuard</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_log">Log</string>
+    <string name="nav_medication">Medication</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_navigate_back">Back</string>
+
+    <!-- Navigation shell (prompt 02-03) -->
+    <string name="home_greeting">Hello</string>
+    <string name="home_summary_title">Today\'s summary</string>
+    <string name="home_empty_title">No entries yet today</string>
+    <string name="home_empty_body">Tap Log to add your first entry.</string>
+    <string name="home_primary_action">Log now</string>
+
+    <string name="log_prompt">Choose what you want to log.</string>
+    <string name="log_tile_glucose_title">Blood sugar &amp; blood pressure</string>
+    <string name="log_tile_glucose_subtitle">Record blood sugar and blood pressure</string>
+    <string name="log_tile_meal_title">Meal</string>
+    <string name="log_tile_meal_subtitle">Record food and calories</string>
+    <string name="log_tile_water_title">Water</string>
+    <string name="log_tile_water_subtitle">Add glasses or millilitres</string>
+    <string name="log_tile_activity_title">Activity</string>
+    <string name="log_tile_activity_subtitle">Record steps, calories, and exercise</string>
+    <string name="log_tile_medication_title">Medication dose</string>
+    <string name="log_tile_medication_subtitle">Mark a medication dose as taken</string>
+    <string name="log_entry_glucose_body">The blood sugar and blood pressure form will appear here.</string>
+    <string name="log_entry_meal_body">The meal and calorie form will appear here.</string>
+    <string name="log_entry_water_body">The water and daily goal form will appear here.</string>
+    <string name="log_entry_activity_body">The activity and exercise form will appear here.</string>
+    <string name="log_entry_medication_body">The medication dose form will appear here.</string>
+
+    <string name="medication_empty_title">No medication schedule yet</string>
+    <string name="medication_empty_body">Add a medication and its schedule to turn on reminders.</string>
+    <string name="medication_add_action">Add medication</string>
+    <string name="medication_add_placeholder">The medication schedule form will appear here.</string>
+
+    <string name="profile_prediction_title">Diabetes risk prediction</string>
+    <string name="profile_prediction_body">A screening estimate for people not diagnosed. This is not a diagnosis.</string>
+    <string name="profile_prediction_action">Start prediction</string>
+    <string name="prediction_screen_title">Diabetes risk prediction</string>
+    <string name="prediction_placeholder_body">The prediction form will appear here.</string>
+    <string name="screening_disclaimer">This is a screening estimate, not a diagnosis.</string>
+    <string name="profile_account_title">Account</string>
+    <string name="profile_account_subtitle">Name, age, and body data</string>
+    <string name="profile_goals_title">Daily goals</string>
+    <string name="profile_goals_subtitle">Water and step targets</string>
+    <string name="profile_accessibility_title">Accessibility</string>
+    <string name="profile_accessibility_subtitle">Large text and language</string>
+    <string name="profile_export_title">Export data</string>
+    <string name="profile_export_subtitle">Download CSV for doctor visits</string>
+    <string name="profile_privacy_title">Privacy</string>
+    <string name="profile_privacy_subtitle">Your data belongs to you</string>
+    <string name="profile_signout_title">Sign out</string>
+    <string name="profile_signout_subtitle">Sign out of this account</string>
+    <string name="profile_show_more">Show more</string>
+    <string name="profile_show_less">Show less</string>
+    <string name="profile_show_more_expanded">More settings shown</string>
+    <string name="profile_show_more_collapsed">More settings hidden</string>
+    <string name="profile_signout_dialog_title">Sign out?</string>
+    <string name="profile_signout_dialog_body">You can sign back in at any time.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="profile_account_placeholder">Account settings will appear here.</string>
+    <string name="profile_goals_placeholder">Daily goal settings will appear here.</string>
+    <string name="profile_accessibility_placeholder">Large text and language settings will appear here.</string>
+    <string name="profile_export_placeholder">Data export will appear here.</string>
+    <string name="profile_privacy_placeholder">The privacy policy will appear here.</string>
+
+    <!-- Onboarding: welcome, auth entry, profile setup (prompt 02-04) -->
+    <string name="onboarding_step_progress">Step %1$d of %2$d</string>
+    <string name="action_continue">Continue</string>
+
+    <string name="welcome_title">A calm companion for managing diabetes</string>
+    <string name="welcome_body">Record blood sugar, medication, meals, water, and activity in one place. Your data belongs to you.</string>
+    <string name="welcome_point_log">Simple daily records</string>
+    <string name="welcome_point_medication">Medication reminders on schedule</string>
+    <string name="welcome_point_prediction">Risk estimate for people not diagnosed</string>
+    <string name="welcome_primary_action">Get started</string>
+    <string name="welcome_footnote">This is a helper tool, not a replacement for advice from a health professional.</string>
+
+    <string name="auth_title">Sign in or create account</string>
+    <string name="auth_intro_signin">Sign in to continue to your health data.</string>
+    <string name="auth_intro_signup">Create an account to save your health data.</string>
+    <string name="auth_intro_reset">Enter your account email. We\'ll send a link to reset your password.</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_email_placeholder">e.g. name@email.com</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_password_placeholder">At least 8 characters</string>
+    <string name="auth_error_email_required">Enter your email.</string>
+    <string name="auth_error_email_invalid">Check the email format.</string>
+    <string name="auth_error_password_required">Enter your password.</string>
+    <string name="auth_error_password_too_short">Password must be at least 8 characters.</string>
+    <string name="auth_verification_note">We\'ll send a verification link to your email. Verification is required before health data can be saved.</string>
+    <string name="auth_primary_signin">Sign in</string>
+    <string name="auth_primary_signup">Create account</string>
+    <string name="auth_primary_reset">Send reset link</string>
+    <string name="auth_google">Continue with Google</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_switch_to_signup">New here? Create account</string>
+    <string name="auth_switch_to_signin">Already have an account? Sign in</string>
+    <string name="auth_reset_sent">If the email is registered, a password reset link will be sent shortly.</string>
+    <string name="auth_reset_back">Back to sign in</string>
+    <string name="auth_password_note">Your password is handled only by the authentication service and is never stored in the app.</string>
+
+    <string name="setup_step_about_title">About you</string>
+    <string name="setup_step_about_intro">This is used to calculate BMI and tailor your daily goals.</string>
+    <string name="setup_name_label">Name</string>
+    <string name="setup_name_placeholder">e.g. Alex</string>
+    <string name="setup_error_required">This field is required.</string>
+    <string name="setup_birth_year_label">Birth year</string>
+    <string name="setup_birth_year_placeholder">e.g. 1975</string>
+    <string name="setup_birth_year_error">Enter a birth year between 1900 and this year.</string>
+    <string name="setup_sex_label">Sex</string>
+    <string name="setup_sex_male">Male</string>
+    <string name="setup_sex_female">Female</string>
+    <string name="setup_sex_error">Choose one.</string>
+    <string name="setup_height_label">Height</string>
+    <string name="setup_height_unit">cm</string>
+    <string name="setup_height_placeholder">e.g. 165</string>
+    <string name="setup_height_error">Enter a height from 50 to 250 cm.</string>
+    <string name="setup_weight_label">Weight</string>
+    <string name="setup_weight_unit">kg</string>
+    <string name="setup_weight_placeholder">e.g. 62</string>
+    <string name="setup_weight_error">Enter a weight from 10 to 500 kg.</string>
+    <string name="setup_bmi_title">BMI (body mass index)</string>
+    <string name="setup_bmi_result">BMI %1$s</string>
+    <string name="setup_bmi_under">Below the recommended range</string>
+    <string name="setup_bmi_normal">Within the recommended range</string>
+    <string name="setup_bmi_over">Above the recommended range</string>
+    <string name="setup_bmi_obese">Well above the recommended range</string>
+    <string name="setup_bmi_empty">Enter height and weight to see your BMI.</string>
+    <string name="setup_bmi_note">BMI is only an estimate from height and weight, not a diagnosis.</string>
+
+    <string name="setup_step_diabetes_title">Diabetes status</string>
+    <string name="setup_step_diabetes_intro">Choose one. Your answer decides whether the risk estimate feature is available to you.</string>
+    <string name="setup_diabetes_type1_title">Type 1 diabetes</string>
+    <string name="setup_diabetes_type1_body">The body does not produce insulin. Usually diagnosed in childhood or teens.</string>
+    <string name="setup_diabetes_type2_title">Type 2 diabetes</string>
+    <string name="setup_diabetes_type2_body">The body responds poorly to insulin or does not produce enough.</string>
+    <string name="setup_diabetes_none_title">Not diagnosed with diabetes</string>
+    <string name="setup_diabetes_none_body">Never diagnosed with diabetes by a health professional. The risk estimate feature is available to you.</string>
+    <string name="setup_diabetes_unknown_title">Prefer not to say</string>
+    <string name="setup_diabetes_unknown_body">Choose this if you are unsure or prefer not to answer. The risk estimate feature stays hidden.</string>
+    <string name="setup_diabetes_error">Choose one diabetes status.</string>
+    <string name="setup_diabetes_gating_note">The risk estimate is only available if you choose \"Not diagnosed with diabetes\".</string>
+    <string name="setup_diabetes_note">You can change this answer later in Profile.</string>
+
+    <string name="setup_step_prefs_title">Goals &amp; preferences</string>
+    <string name="setup_step_prefs_intro">Set your daily targets and how you read the app.</string>
+    <string name="setup_water_goal_label">Daily water goal</string>
+    <string name="setup_water_goal_unit">ml</string>
+    <string name="setup_water_goal_placeholder">e.g. 2000</string>
+    <string name="setup_water_goal_error">Enter a goal from 100 to 20000 ml.</string>
+    <string name="setup_steps_goal_label">Daily step goal</string>
+    <string name="setup_steps_goal_unit">steps</string>
+    <string name="setup_steps_goal_placeholder">e.g. 8000</string>
+    <string name="setup_steps_goal_error">Enter a goal from 100 to 100000 steps.</string>
+    <string name="setup_large_text_title">Large text</string>
+    <string name="setup_large_text_body">Enlarge text to make it easier to read.</string>
+    <string name="setup_language_label">Language</string>
+    <string name="setup_language_indonesian">Bahasa Indonesia</string>
+    <string name="setup_language_english">English</string>
+    <string name="setup_language_note">The language is used across the whole app.</string>
+    <string name="setup_prefs_finish">Finish</string>
+
+    <!-- Core components (prompt 02-02) -->
+    <string name="cd_dismiss">Dismiss</string>
+    <string name="medication_taken">Taken</string>
+    <string name="medication_snooze">Snooze</string>
+    <string name="medication_missed">Missed</string>
+    <string name="stat_trend_up">Trending up</string>
+    <string name="stat_trend_down">Trending down</string>
+    <string name="stat_trend_flat">Trending steady</string>
+    <string name="insight_details">Details</string>
+    <string name="insight_details_expanded">Details shown</string>
+    <string name="insight_details_collapsed">Details hidden</string>
+    <string name="goal_ring_progress">%1$s: %2$d%%</string>
+
+    <!-- Preview-only sample copy (not user-facing app copy) -->
+    <string name="preview_primary_action">Save entry</string>
+    <string name="preview_quick_add_water_glass">1 glass</string>
+    <string name="preview_quick_add_water_100">+100 ml</string>
+    <string name="preview_quick_add_water_custom">Custom</string>
+    <string name="preview_stat_label">Latest blood sugar</string>
+    <string name="preview_stat_value">126</string>
+    <string name="preview_stat_unit">mg/dL</string>
+    <string name="preview_stat_caption">Within target range</string>
+    <string name="preview_goal_label">Water goal</string>
+    <string name="preview_medication_name">Metformin</string>
+    <string name="preview_medication_time">Next dose at 7:00 PM</string>
+    <string name="preview_insight_title">This week\'s insight</string>
+    <string name="preview_insight_body">Your average blood sugar is steady compared with last week.</string>
+    <string name="preview_insight_details">Fasting average 112 mg/dL across 5 logged days.</string>
+    <string name="preview_banner_offline">You\'re offline. Entries sync automatically when you\'re back online.</string>
+    <string name="preview_banner_cohort">This is a screening estimate, not a diagnosis.</string>
+    <string name="preview_field_label">Blood sugar</string>
+    <string name="preview_field_unit">mg/dL</string>
+    <string name="preview_field_placeholder">e.g. 120</string>
+    <string name="preview_field_value">126</string>
+    <string name="preview_field_error_value">700</string>
+    <string name="preview_field_error">Enter a number from 20 to 600.</string>
+</resources>

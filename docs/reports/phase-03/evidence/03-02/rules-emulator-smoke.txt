@@ -1,0 +1,131 @@
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-fitguard", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node seed/_smoke-rules.mjs
+ok  owner create healthRecord (verified)
+ok  owner read healthRecord
+ok  other read denied
+ok  anonymous read denied
+node.exe : [2026-12-24T01:06:02.693Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 
+0x368ab1aa error. Code: 7 Message: 7 PERMISSION_DENIED: 
+At C:\Users\Gilang Ramadhan\AppData\Roaming\npm\firebase.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/firebase-tools/lib/bin/fireb ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2026-12-24T01:...ISSION_DENIED: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+false for 'create' @ L154, false for 'create' @ L428, false for 'update' @ L157, false for 'update' @ L428
+ok  other write denied
+[2026-12-24T01:06:02.915Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1ab 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L154, false for 'create' @ L428, false for 'update' @ L157, false for 'update' @ L428
+ok  unverified owner write denied
+[2026-12-24T01:06:03.020Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1a6 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L154:24 for 'create' @ L154, false for 'create' @ L428, evaluation error at L157:24 for 'update' @ 
+L157, false for 'update' @ L428, false for 'create' @ L154, false for 'create' @ L428
+ok  glucose 601 denied
+ok  glucose 20 allowed
+[2026-12-24T01:06:03.341Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1ac 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L154:24 for 'create' @ L154, false for 'create' @ L428, evaluation error at L157:24 for 'update' @ 
+L157, false for 'update' @ L428, false for 'create' @ L154, false for 'create' @ L428
+ok  systolic 301 denied
+[2026-12-24T01:06:03.529Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1ad 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L154:24 for 'create' @ L154, false for 'create' @ L428, evaluation error at L157:24 for 'update' @ 
+L157, false for 'update' @ L428, false for 'create' @ L154, false for 'create' @ L428
+ok  unknown field denied
+[2026-12-24T01:06:03.740Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1ae 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L154, false for 'create' @ L428, evaluation error at L157:24 for 'update' @ L157, false for 
+'update' @ L428, false for 'create' @ L154, false for 'create' @ L428
+ok  client timestamp denied
+ok  owner delete healthRecord
+ok  owner create profile
+ok  owner read profile
+ok  other read profile denied
+[2026-12-24T01:06:04.602Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1af 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L126, false for 'create' @ L428, false for 'update' @ L130, false for 'update' @ L428
+ok  invalid profile height denied
+[2026-12-24T01:06:04.686Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1b0 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L126, false for 'create' @ L428, false for 'update' @ L130, false for 'update' @ L428
+ok  profile unknown field denied
+ok  owner add deletionMarker
+[2026-12-24T01:06:05.114Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1b1 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L126:24 for 'create' @ L126, false for 'create' @ L428, evaluation error at L130:24 for 'update' @ 
+L130, false for 'update' @ L428, false for 'update' @ L130, false for 'update' @ L428
+ok  deletionMarker invalid state denied
+ok  owner delete user with marker
+ok  owner create medication
+[2026-12-24T01:06:05.928Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1b2 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L193:24 for 'create' @ L193, false for 'create' @ L428, evaluation error at L196:24 for 'update' @ 
+L196, false for 'update' @ L428, false for 'create' @ L193, false for 'create' @ L428
+ok  invalid scheduleTimes denied
+ok  owner create dose (dateId)
+[2026-12-24T01:06:06.171Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1b3 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L216, false for 'create' @ L428, false for 'update' @ L216, false for 'update' @ L428
+ok  bad dose id denied
+ok  dose dateId mismatch denied
+[2026-12-24T01:06:06.398Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1b4 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L216:34 for 'create' @ L216, false for 'create' @ L428, evaluation error at L216:34 for 'update' @ 
+L216, false for 'update' @ L428, false for 'create' @ L216, false for 'create' @ L428
+ok  owner create meal
+[2026-12-24T01:06:06.664Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1b5 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L245:24 for 'create' @ L245, false for 'create' @ L428, evaluation error at L248:24 for 'update' @ 
+L248, false for 'update' @ L428, false for 'create' @ L245, false for 'create' @ L428
+ok  meal invalid type denied
+ok  owner create waterDay
+ok  waterDay bad id denied
+[2026-12-24T01:06:06.797Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1b6 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L269, false for 'create' @ L428, false for 'update' @ L269, false for 'update' @ L428
+ok  owner create activityDay (exercises)
+ok  activityDay empty exercises allowed
+[2026-12-24T01:06:07.116Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1b7 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L324:32 for 'create' @ L324, false for 'create' @ L428, evaluation error at L324:32 for 'update' @ 
+L324, false for 'update' @ L428, false for 'create' @ L324, false for 'create' @ L428
+ok  activityDay invalid exercise denied
+ok  owner create dailySummary
+ok  owner read prediction
+[2026-12-24T01:06:07.381Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1b8 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L371, false for 'create' @ L428, false for 'update' @ L371, false for 'update' @ L428
+ok  client create prediction denied
+[2026-12-24T01:06:07.415Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1ba 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'delete' @ L371, false for 'delete' @ L428
+ok  client delete prediction denied
+ok  owner create insight
+ok  owner create fcmToken
+ok  adminAuditLogs read denied
+[2026-12-24T01:06:07.645Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1bb 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L420, false for 'create' @ L428, false for 'update' @ L420, false for 'update' @ L428
+ok  adminAuditLogs write denied
+ok  unknown subcollection denied
+[2026-12-24T01:06:07.698Z]  @firebase/firestore: Firestore (12.19.0): GrpcConnection RPC 'Write' stream 0x368ab1bd 
+error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L126, false for 'create' @ L428, false for 'update' @ L130, false for 'update' @ L428
+ok  other user profile write denied
+
+SMOKE OK: 42 passed, 0 failed
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+EXIT CODE: 0

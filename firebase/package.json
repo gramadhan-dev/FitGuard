@@ -1,0 +1,23 @@
+{
+  "name": "fitguard-firebase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FitGuard Firebase Spark config, Rules, indexes, and emulator-only seed/verification tooling",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "seed:emulator": "firebase emulators:exec --only firestore,auth --project demo-fitguard \"node seed/seed-emulator.mjs && node seed/verify-emulator.mjs\"",
+    "test": "node --test seed/schema.test.mjs",
+    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-fitguard \"node --test test/rules.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-admin": "^14.7.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
+  }
+}

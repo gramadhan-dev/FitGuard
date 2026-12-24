@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "fitguard-dev",
+    "dev": "fitguard-dev",
+    "prod": "fitguard-prod"
+  }
+}

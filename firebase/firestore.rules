@@ -1,0 +1,431 @@
+rules_version = '2';
+
+// FitGuard Firestore Security Rules (prompt 03-02).
+// Policy: SECURITY.md §3, §4, §7 · schema: DATABASE.md §1, §3.
+//
+// Default deny. Clients may only touch their own `users/{uid}/…` tree.
+// Health-data writes require a verified email. Field sets, types, enums,
+// numeric ranges and server timestamps are validated on create/update.
+// `predictions` are client-read-only (written only by the backend Admin SDK,
+// which bypasses Rules). Root `adminAuditLogs` is denied to every client.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------
+    // Shared helpers
+    // ------------------------------------------------------------------
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isVerifiedOwner(uid) {
+      return isOwner(uid) && request.auth.token.email_verified == true;
+    }
+
+    // Non-empty trimmed string without control characters, length-capped.
+    function isText(value, maxLength) {
+      return value is string &&
+        value.size() > 0 &&
+        value.size() <= maxLength &&
+        !value.matches('.*[\\x00-\\x1F\\x7F].*');
+    }
+
+    function optionalText(value, maxLength) {
+      return value is string &&
+        value.size() <= maxLength &&
+        !value.matches('.*[\\x00-\\x1F\\x7F].*');
+    }
+
+    function isNumberInRange(value, minValue, maxValue) {
+      return (value is int || value is float) && value >= minValue && value <= maxValue;
+    }
+
+    function isIntInRange(value, minValue, maxValue) {
+      return value is int && value >= minValue && value <= maxValue;
+    }
+
+    // `dateId` format: YYYY-MM-DD (DATABASE.md §1, `firebase/seed/schema.mjs`).
+    function isDateId(value) {
+      return value is string && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    // Closed-enum and map/keys helpers.
+    function hasExactKeys(value, keys) {
+      return value is map &&
+        value.keys().hasOnly(keys) &&
+        value.keys().hasAll(keys);
+    }
+
+    // ------------------------------------------------------------------
+    // users/{uid} document (profile + deletionMarker maps)
+    // ------------------------------------------------------------------
+
+    function validProfile(profile) {
+      return hasExactKeys(profile, [
+          'name', 'birthYear', 'sex', 'heightCm', 'weightKg',
+          'diabetesStatus', 'goals', 'prefs'
+        ]) &&
+        isText(profile.name, 100) &&
+        profile.birthYear is int &&
+        profile.birthYear >= 1900 &&
+        profile.birthYear <= request.time.year() &&
+        profile.sex in ['male', 'female'] &&
+        isNumberInRange(profile.heightCm, 50, 250) &&
+        isNumberInRange(profile.weightKg, 10, 500) &&
+        profile.diabetesStatus in ['type1', 'type2', 'none', 'unknown'] &&
+        validGoals(profile.goals) &&
+        validPrefs(profile.prefs);
+    }
+
+    function validGoals(goals) {
+      return hasExactKeys(goals, ['waterMl', 'steps']) &&
+        isIntInRange(goals.waterMl, 100, 20000) &&
+        isIntInRange(goals.steps, 100, 100000);
+    }
+
+    function validPrefs(prefs) {
+      return hasExactKeys(prefs, ['largeText', 'language', 'notifEnabled']) &&
+        prefs.largeText is bool &&
+        prefs.language in ['id', 'en'] &&
+        prefs.notifEnabled is bool;
+    }
+
+    function validDeletionMarker(marker) {
+      return hasExactKeys(marker, ['state', 'requestedAt', 'updatedAt']) &&
+        marker.state in ['requested', 'deleting', 'failed', 'completed'] &&
+        marker.requestedAt is timestamp &&
+        marker.updatedAt is timestamp &&
+        marker.updatedAt == request.time;
+    }
+
+    function validUserDocument() {
+      let incoming = request.resource.data;
+      return incoming.keys().hasOnly(['profile', 'deletionMarker']) &&
+        incoming.keys().hasAll(['profile']) &&
+        validProfile(incoming.profile) &&
+        (!('deletionMarker' in incoming) ||
+          validDeletionMarker(incoming.deletionMarker));
+    }
+
+    function validUserUpdate() {
+      let incoming = request.resource.data;
+      let existing = resource.data;
+      return validUserDocument() &&
+        (!('deletionMarker' in existing) ||
+          ('deletionMarker' in incoming &&
+            incoming.deletionMarker.requestedAt == existing.deletionMarker.requestedAt)) &&
+        (!('deletionMarker' in incoming) ||
+          ('deletionMarker' in existing) ||
+          incoming.deletionMarker.requestedAt == request.time);
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isVerifiedOwner(uid) &&
+        validUserDocument() &&
+        (!('deletionMarker' in request.resource.data) ||
+          request.resource.data.deletionMarker.requestedAt == request.time);
+      allow update: if isVerifiedOwner(uid) && validUserUpdate();
+      // Marker-first account deletion: the user document is only removable
+      // once a deletion marker exists.
+      allow delete: if isVerifiedOwner(uid) && 'deletionMarker' in resource.data;
+    }
+
+    // ------------------------------------------------------------------
+    // healthRecords/{autoId}
+    // ------------------------------------------------------------------
+
+    function validHealthRecord() {
+      let incoming = request.resource.data;
+      return incoming.keys().hasOnly(['glucoseMgDl', 'systolic', 'diastolic', 'note', 'createdAt']) &&
+        incoming.keys().hasAll(['glucoseMgDl', 'systolic', 'diastolic', 'createdAt']) &&
+        isIntInRange(incoming.glucoseMgDl, 20, 600) &&
+        isIntInRange(incoming.systolic, 60, 300) &&
+        isIntInRange(incoming.diastolic, 30, 200) &&
+        incoming.systolic > incoming.diastolic &&
+        (!('note' in incoming) || optionalText(incoming.note, 500)) &&
+        incoming.createdAt is timestamp;
+    }
+
+    match /users/{uid}/healthRecords/{recordId} {
+      allow read: if isOwner(uid);
+      allow create: if isVerifiedOwner(uid) &&
+        validHealthRecord() &&
+        request.resource.data.createdAt == request.time;
+      allow update: if isVerifiedOwner(uid) &&
+        validHealthRecord() &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isVerifiedOwner(uid);
+    }
+
+    // ------------------------------------------------------------------
+    // medications/{autoId} and medications/{autoId}/doses/{dateId}
+    // ------------------------------------------------------------------
+
+    function validMedication() {
+      let incoming = request.resource.data;
+      return incoming.keys().hasOnly([
+          'name', 'doseType', 'quantity', 'scheduleTimes', 'active', 'createdAt'
+        ]) &&
+        incoming.keys().hasAll([
+          'name', 'doseType', 'quantity', 'scheduleTimes', 'active', 'createdAt'
+        ]) &&
+        isText(incoming.name, 100) &&
+        isText(incoming.doseType, 50) &&
+        isIntInRange(incoming.quantity, 1, 10000) &&
+        isTimeList(incoming.scheduleTimes, 24) &&
+        incoming.scheduleTimes.size() > 0 &&
+        incoming.active is bool &&
+        incoming.createdAt is timestamp;
+    }
+
+    function isTimeList(value, maxItems) {
+      return value is list &&
+        value.size() <= maxItems &&
+        (value.size() == 0 ||
+          value.join(',').matches('^([01][0-9]|2[0-3]):[0-5][0-9](,([01][0-9]|2[0-3]):[0-5][0-9])*$'));
+    }
+
+    match /users/{uid}/medications/{medicationId} {
+      allow read: if isOwner(uid);
+      allow create: if isVerifiedOwner(uid) &&
+        validMedication() &&
+        request.resource.data.createdAt == request.time;
+      allow update: if isVerifiedOwner(uid) &&
+        validMedication() &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isVerifiedOwner(uid);
+
+      match /doses/{dateId} {
+        function validDose() {
+          let incoming = request.resource.data;
+          return isDateId(dateId) &&
+            incoming.keys().hasOnly(['dateId', 'taken', 'missed', 'utcOffsetMinutes', 'updatedAt']) &&
+            incoming.keys().hasAll(['dateId', 'taken', 'missed', 'utcOffsetMinutes', 'updatedAt']) &&
+            incoming.dateId is string &&
+            incoming.dateId == dateId &&
+            isTimeList(incoming.taken, 24) &&
+            isTimeList(incoming.missed, 24) &&
+            isIntInRange(incoming.utcOffsetMinutes, -840, 840) &&
+            incoming.updatedAt is timestamp;
+        }
+
+        allow read: if isOwner(uid);
+        allow create, update: if isVerifiedOwner(uid) &&
+          validDose() &&
+          request.resource.data.updatedAt == request.time;
+        allow delete: if isVerifiedOwner(uid);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // meals/{autoId}
+    // ------------------------------------------------------------------
+
+    function validMeal() {
+      let incoming = request.resource.data;
+      return incoming.keys().hasOnly([
+          'type', 'foodName', 'calories', 'portion', 'portionUnit', 'createdAt'
+        ]) &&
+        incoming.keys().hasAll([
+          'type', 'foodName', 'calories', 'portion', 'portionUnit', 'createdAt'
+        ]) &&
+        incoming.type in ['breakfast', 'lunch', 'dinner', 'snack'] &&
+        isText(incoming.foodName, 200) &&
+        isIntInRange(incoming.calories, 0, 10000) &&
+        isNumberInRange(incoming.portion, 0.01, 100) &&
+        isText(incoming.portionUnit, 30) &&
+        incoming.createdAt is timestamp;
+    }
+
+    match /users/{uid}/meals/{mealId} {
+      allow read: if isOwner(uid);
+      allow create: if isVerifiedOwner(uid) &&
+        validMeal() &&
+        request.resource.data.createdAt == request.time;
+      allow update: if isVerifiedOwner(uid) &&
+        validMeal() &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isVerifiedOwner(uid);
+    }
+
+    // ------------------------------------------------------------------
+    // waterDays/{dateId}
+    // ------------------------------------------------------------------
+
+    function validWaterDay() {
+      let incoming = request.resource.data;
+      return incoming.keys().hasOnly(['totalMl', 'utcOffsetMinutes', 'updatedAt']) &&
+        incoming.keys().hasAll(['totalMl', 'utcOffsetMinutes', 'updatedAt']) &&
+        isIntInRange(incoming.totalMl, 0, 50000) &&
+        isIntInRange(incoming.utcOffsetMinutes, -840, 840) &&
+        incoming.updatedAt is timestamp;
+    }
+
+    match /users/{uid}/waterDays/{dateId} {
+      allow read: if isOwner(uid);
+      allow create, update: if isVerifiedOwner(uid) &&
+        isDateId(dateId) &&
+        validWaterDay() &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if isVerifiedOwner(uid);
+    }
+
+    // ------------------------------------------------------------------
+    // activityDays/{dateId}
+    // ------------------------------------------------------------------
+
+    function validExercise(exercise) {
+      return hasExactKeys(exercise, ['name', 'minutes']) &&
+        isText(exercise.name, 100) &&
+        isIntInRange(exercise.minutes, 1, 1440);
+    }
+
+    // Rules cannot iterate lists of maps; validate up to the 10-item cap
+    // explicitly (the same cap is enforced by size() <= 10).
+    function validExercises(exercises) {
+      return exercises is list &&
+        exercises.size() <= 10 &&
+        (exercises.size() > 0 ? validExercise(exercises[0]) : true) &&
+        (exercises.size() > 1 ? validExercise(exercises[1]) : true) &&
+        (exercises.size() > 2 ? validExercise(exercises[2]) : true) &&
+        (exercises.size() > 3 ? validExercise(exercises[3]) : true) &&
+        (exercises.size() > 4 ? validExercise(exercises[4]) : true) &&
+        (exercises.size() > 5 ? validExercise(exercises[5]) : true) &&
+        (exercises.size() > 6 ? validExercise(exercises[6]) : true) &&
+        (exercises.size() > 7 ? validExercise(exercises[7]) : true) &&
+        (exercises.size() > 8 ? validExercise(exercises[8]) : true) &&
+        (exercises.size() > 9 ? validExercise(exercises[9]) : true);
+    }
+
+    function validActivityDay() {
+      let incoming = request.resource.data;
+      return incoming.keys().hasOnly([
+          'steps', 'calories', 'weightKg', 'exercises', 'source',
+          'utcOffsetMinutes', 'updatedAt'
+        ]) &&
+        incoming.keys().hasAll([
+          'steps', 'calories', 'exercises', 'source',
+          'utcOffsetMinutes', 'updatedAt'
+        ]) &&
+        isIntInRange(incoming.steps, 0, 200000) &&
+        isIntInRange(incoming.calories, 0, 50000) &&
+        (!('weightKg' in incoming) || isNumberInRange(incoming.weightKg, 10, 500)) &&
+        validExercises(incoming.exercises) &&
+        incoming.source in ['manual', 'healthConnect'] &&
+        isIntInRange(incoming.utcOffsetMinutes, -840, 840) &&
+        incoming.updatedAt is timestamp;
+    }
+
+    match /users/{uid}/activityDays/{dateId} {
+      allow read: if isOwner(uid);
+      allow create, update: if isVerifiedOwner(uid) &&
+        isDateId(dateId) &&
+        validActivityDay() &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if isVerifiedOwner(uid);
+    }
+
+    // ------------------------------------------------------------------
+    // dailySummaries/{dateId}
+    // ------------------------------------------------------------------
+
+    function validDailySummary() {
+      let incoming = request.resource.data;
+      return incoming.keys().hasOnly([
+          'glucoseLast', 'glucoseAvg', 'waterMl', 'steps', 'mealsCount',
+          'dosesTaken', 'dosesDue', 'utcOffsetMinutes', 'updatedAt'
+        ]) &&
+        incoming.keys().hasAll([
+          'waterMl', 'steps', 'mealsCount', 'dosesTaken', 'dosesDue',
+          'utcOffsetMinutes', 'updatedAt'
+        ]) &&
+        (!('glucoseLast' in incoming) || isIntInRange(incoming.glucoseLast, 20, 600)) &&
+        (!('glucoseAvg' in incoming) || isNumberInRange(incoming.glucoseAvg, 20, 600)) &&
+        isIntInRange(incoming.waterMl, 0, 50000) &&
+        isIntInRange(incoming.steps, 0, 200000) &&
+        isIntInRange(incoming.mealsCount, 0, 100) &&
+        isIntInRange(incoming.dosesTaken, 0, 100) &&
+        isIntInRange(incoming.dosesDue, 0, 100) &&
+        isIntInRange(incoming.utcOffsetMinutes, -840, 840) &&
+        incoming.updatedAt is timestamp;
+    }
+
+    match /users/{uid}/dailySummaries/{dateId} {
+      allow read: if isOwner(uid);
+      allow create, update: if isVerifiedOwner(uid) &&
+        isDateId(dateId) &&
+        validDailySummary() &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if isVerifiedOwner(uid);
+    }
+
+    // ------------------------------------------------------------------
+    // predictions/{autoId} — client-read-only, backend Admin SDK writes
+    // ------------------------------------------------------------------
+
+    match /users/{uid}/predictions/{predictionId} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // insights/{weekId} — on-device cached insight (phase 06)
+    // ------------------------------------------------------------------
+
+    function validInsight() {
+      let incoming = request.resource.data;
+      return incoming.keys().hasOnly(['text', 'generatedAt']) &&
+        incoming.keys().hasAll(['text', 'generatedAt']) &&
+        isText(incoming.text, 2000) &&
+        incoming.generatedAt is timestamp;
+    }
+
+    match /users/{uid}/insights/{weekId} {
+      allow read: if isOwner(uid);
+      allow create, update: if isVerifiedOwner(uid) &&
+        validInsight() &&
+        request.resource.data.generatedAt == request.time;
+      allow delete: if isVerifiedOwner(uid);
+    }
+
+    // ------------------------------------------------------------------
+    // fcmTokens/{tokenId} — writable only for own tokens
+    // ------------------------------------------------------------------
+
+    function validFcmToken() {
+      let incoming = request.resource.data;
+      return incoming.keys().hasOnly(['token', 'platform', 'updatedAt']) &&
+        incoming.keys().hasAll(['token', 'platform', 'updatedAt']) &&
+        isText(incoming.token, 4096) &&
+        isText(incoming.platform, 30) &&
+        incoming.updatedAt is timestamp;
+    }
+
+    match /users/{uid}/fcmTokens/{tokenId} {
+      allow read: if isOwner(uid);
+      allow create, update: if isVerifiedOwner(uid) &&
+        validFcmToken() &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if isVerifiedOwner(uid);
+    }
+
+    // ------------------------------------------------------------------
+    // adminAuditLogs/{autoId} — backend-only, all clients denied
+    // ------------------------------------------------------------------
+
+    match /adminAuditLogs/{logId} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Default deny for every other path
+    // ------------------------------------------------------------------
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

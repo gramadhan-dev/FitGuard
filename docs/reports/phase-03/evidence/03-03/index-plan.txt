@@ -1,0 +1,77 @@
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-fitguard", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node seed/seed-emulator.mjs && node seed/_index-plan.mjs
+Seeded Firebase Emulator project "demo-fitguard"
+Auth users: demo@fitguard.test (uid=demo-user), deleting@fitguard.test (uid=demo-deleting-user)
+dateId: 2026-12-24 (YYYY-MM-DD), utcOffsetMinutes: 420
+Firestore documents written: 16
+ok  config: medications composite index declared
+ok  config: medications fields = active ASC + createdAt DESC
+ok  config: no single-field entries under indexes (production rejects those)
+ok  config: healthRecords.createdAt fieldOverride declared
+ok  config: healthRecords.createdAt COLLECTION DESCENDING declared
+ok  config: healthRecords.createdAt keeps default ASC + CONTAINS modes
+ok  config: meals.createdAt fieldOverride declared
+ok  config: meals.createdAt COLLECTION DESCENDING declared
+ok  config: meals.createdAt keeps default ASC + CONTAINS modes
+ok  config: predictions.createdAt fieldOverride declared
+ok  config: predictions.createdAt COLLECTION DESCENDING declared
+ok  config: predictions.createdAt keeps default ASC + CONTAINS modes
+query ok: healthRecords orderBy createdAt desc limit 20 -> 2 doc(s)
+query ok: meals orderBy createdAt desc limit 20 -> 2 doc(s)
+query ok: predictions orderBy createdAt desc limit 20 -> 2 doc(s)
+query ok: medications where active == true orderBy createdAt desc limit 20 -> 1 doc(s)
+query ok: medications where active == false orderBy createdAt desc limit 20 -> 0 doc(s)
+query ok: medications orderBy active asc, createdAt desc limit 20 -> 1 doc(s)
+query ok: dailySummaries orderBy __name__ asc limit 7 (dateId order) -> 1 doc(s)
+
+INDEX USAGE REPORT
+- [active:ASCENDING, createdAt:DESCENDING, __name__:DESCENDING] queries=3
+ok  plan: exactly one required non-automatic index reported
+ok  plan: required index is on medications collection
+ok  plan: medications index fields = active ASC + createdAt DESC + __name__ DESC
+ok  plan: medications index queryScope = COLLECTION
+ok  plan: all three medications query shapes used the same composite index
+
+single-field createdAt-desc queries (healthRecords/meals/predictions) and __name__ dateId ordering required no extra index report (automatic collection-scope indexes).
+
+RAW INDEX USAGE JSON
+{
+  "reports": [
+    {
+      "index": {
+        "name": "projects/demo-fitguard/databases/(default)/collectionGroups/medications/indexes/_",
+        "queryScope": "COLLECTION",
+        "fields": [
+          {
+            "fieldPath": "active",
+            "order": "ASCENDING"
+          },
+          {
+            "fieldPath": "createdAt",
+            "order": "DESCENDING"
+          },
+          {
+            "fieldPath": "__name__",
+            "order": "DESCENDING"
+          }
+        ]
+      },
+      "numQueries": "3"
+    }
+  ]
+}
+
+INDEX PLAN OK: 0 failure(s)
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+EXIT CODE: 0

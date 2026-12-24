@@ -1,0 +1,39 @@
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-fitguard", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node seed/seed-emulator.mjs && node seed/verify-emulator.mjs
+Seeded Firebase Emulator project "demo-fitguard"
+Auth users: demo@fitguard.test (uid=demo-user), deleting@fitguard.test (uid=demo-deleting-user)
+dateId: 2026-12-24 (YYYY-MM-DD), utcOffsetMinutes: 420
+Firestore documents written: 16
+demo-fitguard (Firebase Emulator Suite)
+users (2 documents)
+  users/demo-deleting-user {profile, deletionMarker}
+  users/demo-user {profile}
+  users/demo-user/healthRecords (2 documents)
+  users/demo-user/medications (1 documents)
+    users/demo-user/medications/8Pma0Iy1NZMbcJSNzTGr {name, doseType, quantity, scheduleTimes, active, createdAt}
+      users/demo-user/medications/8Pma0Iy1NZMbcJSNzTGr/doses (1 documents)
+        users/demo-user/medications/8Pma0Iy1NZMbcJSNzTGr/doses/2026-12-24 {dateId, taken, missed, utcOffsetMinutes, updatedAt}
+  users/demo-user/meals (2 documents)
+  users/demo-user/waterDays/2026-12-24 {totalMl, utcOffsetMinutes, updatedAt}
+  users/demo-user/activityDays/2026-12-24 {steps, calories, weightKg, exercises, source, utcOffsetMinutes, updatedAt}
+  users/demo-user/dailySummaries/2026-12-24 {glucoseLast, glucoseAvg, waterMl, steps, mealsCount, dosesTaken, dosesDue, utcOffsetMinutes, updatedAt}
+  users/demo-user/predictions/6HGYHoIRKUksw3IBagNa {inputs, imputed, probability, label, modelVersion, createdAt}
+  users/demo-user/predictions/fM0PFs5tyLoTai5mo9rb {inputs, imputed, probability, label, modelVersion, createdAt}
+  users/demo-user/insights/2026-W52 {text, generatedAt}
+  users/demo-user/fcmTokens/WMc8nvud45pqFp0nKLt2 {token, platform, updatedAt}
+adminAuditLogs/zF5E8CkSCKPslbvVojOl {actorUid, action, target, result, at}
+
+VERIFY OK ΓÇö emulator tree matches DATABASE.md ┬º1 (16 documents checked, 16 server timestamps fresh).
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+EXIT CODE: 0

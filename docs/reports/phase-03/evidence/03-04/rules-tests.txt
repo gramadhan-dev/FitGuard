@@ -1,0 +1,199 @@
+=== command: npm test (firebase/) ===
+npm notice run fitguard-firebase@0.1.0 test
+npm notice run node --test seed/schema.test.mjs
+TAP version 13
+# Subtest: dateId contract: YYYY-MM-DD format constant and pattern agree
+ok 1 - dateId contract: YYYY-MM-DD format constant and pattern agree
+  ---
+  duration_ms: 3.5538
+  type: 'test'
+  ...
+# Subtest: formatDateId pads local calendar parts to YYYY-MM-DD
+ok 2 - formatDateId pads local calendar parts to YYYY-MM-DD
+  ---
+  duration_ms: 2.1891
+  type: 'test'
+  ...
+# Subtest: utcOffsetMinutes returns whole minutes in the valid world range
+ok 3 - utcOffsetMinutes returns whole minutes in the valid world range
+  ---
+  duration_ms: 0.6598
+  type: 'test'
+  ...
+# Subtest: collection constants match DATABASE.md §1 names
+ok 4 - collection constants match DATABASE.md §1 names
+  ---
+  duration_ms: 11.2381
+  type: 'test'
+  ...
+# Subtest: enum values match DATABASE.md §1
+ok 5 - enum values match DATABASE.md §1
+  ---
+  duration_ms: 0.847
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 529.312
+EXIT CODE: 0
+
+=== command: npm run test:rules (firebase/) ===
+npm notice run fitguard-firebase@0.1.0 test:rules
+npm notice run firebase emulators:exec --only firestore,auth --project demo-fitguard "node --test test/rules.test.mjs"
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-fitguard", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
++  firestore: Firestore Emulator was started in standard edition.
++  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node --test test/rules.test.mjs
+TAP version 13
+# Subtest: owner can read/write profile and complete the marker-first deletion flow
+ok 1 - owner can read/write profile and complete the marker-first deletion flow
+  ---
+  duration_ms: 22081.6977
+  type: 'test'
+  ...
+# Subtest: owner CRUD on healthRecords
+ok 2 - owner CRUD on healthRecords
+  ---
+  duration_ms: 755.1876
+  type: 'test'
+  ...
+# Subtest: owner CRUD on medications and doses
+ok 3 - owner CRUD on medications and doses
+  ---
+  duration_ms: 1049.1751
+  type: 'test'
+  ...
+# Subtest: owner CRUD on meals
+ok 4 - owner CRUD on meals
+  ---
+  duration_ms: 376.6372
+  type: 'test'
+  ...
+# Subtest: owner CRUD on per-day documents, insights and fcmTokens
+ok 5 - owner CRUD on per-day documents, insights and fcmTokens
+  ---
+  duration_ms: 1769.6124
+  type: 'test'
+  ...
+# Subtest: owner can paginate own history with limit + startAfter
+ok 6 - owner can paginate own history with limit + startAfter
+  ---
+  duration_ms: 914.1741
+  type: 'test'
+  ...
+# Subtest: other user is denied reads and writes on another user tree; own tree works
+ok 7 - other user is denied reads and writes on another user tree; own tree works
+  ---
+  duration_ms: 2045.6819
+  type: 'test'
+  ...
+# Subtest: unauthenticated client is denied everywhere
+ok 8 - unauthenticated client is denied everywhere
+  ---
+  duration_ms: 802.9535
+  type: 'test'
+  ...
+# Subtest: unverified owner reads own data but every write is denied
+ok 9 - unverified owner reads own data but every write is denied
+  ---
+  duration_ms: 914.942
+  type: 'test'
+  ...
+# Subtest: profile field validation enforces bounds, types, enums and exact keys
+ok 10 - profile field validation enforces bounds, types, enums and exact keys
+  ---
+  duration_ms: 2441.592
+  type: 'test'
+  ...
+# Subtest: deletionMarker validation and marker-first delete semantics
+ok 11 - deletionMarker validation and marker-first delete semantics
+  ---
+  duration_ms: 988.3352
+  type: 'test'
+  ...
+# Subtest: healthRecords validation enforces ranges, cross-field rule, keys and server timestamps
+ok 12 - healthRecords validation enforces ranges, cross-field rule, keys and server timestamps
+  ---
+  duration_ms: 1682.3658
+  type: 'test'
+  ...
+# Subtest: medications validation enforces scheduleTimes, bounds, keys and server timestamps
+ok 13 - medications validation enforces scheduleTimes, bounds, keys and server timestamps
+  ---
+  duration_ms: 1607.5265
+  type: 'test'
+  ...
+# Subtest: doses validation enforces dateId, time lists, offset and server timestamps
+ok 14 - doses validation enforces dateId, time lists, offset and server timestamps
+  ---
+  duration_ms: 988.9744
+  type: 'test'
+  ...
+# Subtest: meals validation enforces enums, ranges, keys and immutable createdAt
+ok 15 - meals validation enforces enums, ranges, keys and immutable createdAt
+  ---
+  duration_ms: 974.6164
+  type: 'test'
+  ...
+# Subtest: waterDays validation enforces dateId, totalMl, offset and server updatedAt
+ok 16 - waterDays validation enforces dateId, totalMl, offset and server updatedAt
+  ---
+  duration_ms: 675.0142
+  type: 'test'
+  ...
+# Subtest: activityDays validation enforces exercises, ranges, source and dateId
+ok 17 - activityDays validation enforces exercises, ranges, source and dateId
+  ---
+  duration_ms: 1488.4998
+  type: 'test'
+  ...
+# Subtest: dailySummaries validation enforces bounds, optional fields, keys and updatedAt
+ok 18 - dailySummaries validation enforces bounds, optional fields, keys and updatedAt
+  ---
+  duration_ms: 1508.6499
+  type: 'test'
+  ...
+# Subtest: insights and fcmTokens validation enforce text caps and server timestamps
+ok 19 - insights and fcmTokens validation enforce text caps and server timestamps
+  ---
+  duration_ms: 932.6859
+  type: 'test'
+  ...
+# Subtest: predictions are client-read-only
+ok 20 - predictions are client-read-only
+  ---
+  duration_ms: 601.8708
+  type: 'test'
+  ...
+# Subtest: adminAuditLogs and unknown paths are default-denied
+ok 21 - adminAuditLogs and unknown paths are default-denied
+  ---
+  duration_ms: 724.0569
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46955.6635
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+!  Firestore Emulator has exited upon receiving signal: SIGINT
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+EXIT CODE: 0
+

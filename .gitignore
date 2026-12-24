@@ -1,0 +1,71 @@
+# FitGuard — root .gitignore
+# Secrets and credentials NEVER belong in git (SECURITY.md §1).
+
+# --- Environment files ---
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+
+# --- Keys, keystores, service accounts ---
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+service-account*.json
+*service-account*.json
+application_default_credentials.json
+# Firebase Android client config: local-only by policy (prompt 01-04).
+# Not a secret, but per-project specific — see android/README.md.
+google-services.json
+
+# --- Android build outputs ---
+build/
+.gradle/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.cxx/
+
+# --- Node / TypeScript backend ---
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.eslintcache
+npm-debug.log*
+yarn-error.log*
+
+# --- Python / ML ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Firebase CLI ---
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+auth-debug.log*
+ui-debug.log*
+
+# --- Data exports, dataset dumps, backups (never commit user health data) ---
+exports/
+backups/
+ml/data/exports/
+*.export.json
+*.export.csv
+*.backup
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

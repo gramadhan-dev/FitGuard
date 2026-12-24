@@ -1,0 +1,53 @@
+name: Firestore Rules
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firestore-rules-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firestore-rules:
+    name: Firestore Rules (emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: firebase/package-lock.json
+
+      - name: Set up Java (Firestore emulator)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@15.37.0
+
+      - name: Install Firebase tooling dependencies
+        working-directory: firebase
+        run: npm ci --no-fund --no-audit
+
+      - name: Audit dependencies
+        working-directory: firebase
+        run: npm audit --audit-level=high
+
+      - name: Schema constant tests
+        working-directory: firebase
+        run: npm test
+
+      - name: Security Rules emulator tests
+        working-directory: firebase
+        run: npm run test:rules

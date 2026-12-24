@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default locale = Bahasa Indonesia (CODE_STYLE.md: id default, en translation). -->
+    <string name="app_name">FitGuard</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_log">Catat</string>
+    <string name="nav_medication">Obat</string>
+    <string name="nav_profile">Profil</string>
+    <string name="cd_navigate_back">Kembali</string>
+
+    <!-- Navigation shell (prompt 02-03) -->
+    <string name="home_greeting">Halo</string>
+    <string name="home_summary_title">Ringkasan hari ini</string>
+    <string name="home_empty_title">Belum ada catatan hari ini</string>
+    <string name="home_empty_body">Ketuk Catat untuk menambah catatan pertama Anda.</string>
+    <string name="home_primary_action">Catat sekarang</string>
+
+    <string name="log_prompt">Pilih yang ingin dicatat.</string>
+    <string name="log_tile_glucose_title">Gula darah &amp; tekanan darah</string>
+    <string name="log_tile_glucose_subtitle">Catat gula darah dan tekanan darah</string>
+    <string name="log_tile_meal_title">Makan</string>
+    <string name="log_tile_meal_subtitle">Catat makanan dan kalori</string>
+    <string name="log_tile_water_title">Air minum</string>
+    <string name="log_tile_water_subtitle">Tambah gelas atau mililiter</string>
+    <string name="log_tile_activity_title">Aktivitas</string>
+    <string name="log_tile_activity_subtitle">Catat langkah, kalori, dan olahraga</string>
+    <string name="log_tile_medication_title">Dosis obat</string>
+    <string name="log_tile_medication_subtitle">Tandai obat yang sudah diminum</string>
+    <string name="log_entry_glucose_body">Form gula darah dan tekanan darah akan tampil di sini.</string>
+    <string name="log_entry_meal_body">Form makan dan kalori akan tampil di sini.</string>
+    <string name="log_entry_water_body">Form air minum dan target harian akan tampil di sini.</string>
+    <string name="log_entry_activity_body">Form aktivitas dan olahraga akan tampil di sini.</string>
+    <string name="log_entry_medication_body">Form tandai dosis obat akan tampil di sini.</string>
+
+    <string name="medication_empty_title">Belum ada jadwal obat</string>
+    <string name="medication_empty_body">Tambahkan obat dan waktu minumnya agar pengingat aktif.</string>
+    <string name="medication_add_action">Tambah obat</string>
+    <string name="medication_add_placeholder">Form jadwal obat akan tampil di sini.</string>
+
+    <string name="profile_prediction_title">Prediksi risiko diabetes</string>
+    <string name="profile_prediction_body">Perkiraan skrining untuk Anda yang belum terdiagnosis. Ini bukan diagnosis.</string>
+    <string name="profile_prediction_action">Mulai prediksi</string>
+    <string name="prediction_screen_title">Prediksi risiko diabetes</string>
+    <string name="prediction_placeholder_body">Form prediksi akan tampil di sini.</string>
+    <string name="screening_disclaimer">Ini adalah perkiraan skrining, bukan diagnosis.</string>
+    <string name="profile_account_title">Akun</string>
+    <string name="profile_account_subtitle">Nama, usia, dan data tubuh</string>
+    <string name="profile_goals_title">Tujuan harian</string>
+    <string name="profile_goals_subtitle">Target air dan langkah</string>
+    <string name="profile_accessibility_title">Aksesibilitas</string>
+    <string name="profile_accessibility_subtitle">Teks besar dan bahasa</string>
+    <string name="profile_export_title">Ekspor data</string>
+    <string name="profile_export_subtitle">Unduh CSV untuk kunjungan dokter</string>
+    <string name="profile_privacy_title">Privasi</string>
+    <string name="profile_privacy_subtitle">Data Anda hanya milik Anda</string>
+    <string name="profile_signout_title">Keluar</string>
+    <string name="profile_signout_subtitle">Keluar dari akun ini</string>
+    <string name="profile_show_more">Tampilkan lainnya</string>
+    <string name="profile_show_less">Tampilkan lebih sedikit</string>
+    <string name="profile_show_more_expanded">Pengaturan lainnya ditampilkan</string>
+    <string name="profile_show_more_collapsed">Pengaturan lainnya disembunyikan</string>
+    <string name="profile_signout_dialog_title">Keluar dari akun?</string>
+    <string name="profile_signout_dialog_body">Anda dapat masuk kembali kapan saja.</string>
+    <string name="action_cancel">Batal</string>
+    <string name="profile_account_placeholder">Pengaturan akun akan tampil di sini.</string>
+    <string name="profile_goals_placeholder">Pengaturan tujuan harian akan tampil di sini.</string>
+    <string name="profile_accessibility_placeholder">Pengaturan teks besar dan bahasa akan tampil di sini.</string>
+    <string name="profile_export_placeholder">Ekspor data akan tampil di sini.</string>
+    <string name="profile_privacy_placeholder">Kebijakan privasi akan tampil di sini.</string>
+
+    <!-- Onboarding: welcome, auth entry, profile setup (prompt 02-04) -->
+    <string name="onboarding_step_progress">Langkah %1$d dari %2$d</string>
+    <string name="action_continue">Lanjut</string>
+
+    <string name="welcome_title">Teman tenang untuk mengelola diabetes</string>
+    <string name="welcome_body">Catat gula darah, obat, makan, air, dan aktivitas dalam satu tempat. Data Anda hanya milik Anda.</string>
+    <string name="welcome_point_log">Catatan harian yang sederhana</string>
+    <string name="welcome_point_medication">Pengingat obat sesuai jadwal</string>
+    <string name="welcome_point_prediction">Perkiraan risiko untuk yang belum terdiagnosis</string>
+    <string name="welcome_primary_action">Mulai</string>
+    <string name="welcome_footnote">Ini adalah alat bantu, bukan pengganti saran tenaga kesehatan.</string>
+
+    <string name="auth_title">Masuk atau daftar</string>
+    <string name="auth_intro_signin">Masuk untuk melanjutkan ke data kesehatan Anda.</string>
+    <string name="auth_intro_signup">Buat akun untuk menyimpan data kesehatan Anda.</string>
+    <string name="auth_intro_reset">Masukkan email akun Anda. Kami akan mengirim tautan untuk mengatur ulang kata sandi.</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_email_placeholder">Contoh: nama@email.com</string>
+    <string name="auth_password_label">Kata sandi</string>
+    <string name="auth_password_placeholder">Minimal 8 karakter</string>
+    <string name="auth_error_email_required">Masukkan email Anda.</string>
+    <string name="auth_error_email_invalid">Periksa kembali format email.</string>
+    <string name="auth_error_password_required">Masukkan kata sandi Anda.</string>
+    <string name="auth_error_password_too_short">Kata sandi minimal 8 karakter.</string>
+    <string name="auth_verification_note">Kami akan mengirim tautan verifikasi ke email Anda. Verifikasi diperlukan sebelum data kesehatan disimpan.</string>
+    <string name="auth_primary_signin">Masuk</string>
+    <string name="auth_primary_signup">Buat akun</string>
+    <string name="auth_primary_reset">Kirim tautan atur ulang</string>
+    <string name="auth_google">Lanjutkan dengan Google</string>
+    <string name="auth_forgot_password">Lupa kata sandi?</string>
+    <string name="auth_switch_to_signup">Belum punya akun? Daftar</string>
+    <string name="auth_switch_to_signin">Sudah punya akun? Masuk</string>
+    <string name="auth_reset_sent">Jika email terdaftar, tautan atur ulang kata sandi akan segera dikirim.</string>
+    <string name="auth_reset_back">Kembali ke masuk</string>
+    <string name="auth_password_note">Kata sandi Anda hanya ditangani oleh layanan autentikasi dan tidak pernah disimpan di aplikasi.</string>
+
+    <string name="setup_step_about_title">Tentang Anda</string>
+    <string name="setup_step_about_intro">Data ini dipakai untuk menghitung IMT dan menyesuaikan target harian.</string>
+    <string name="setup_name_label">Nama</string>
+    <string name="setup_name_placeholder">Contoh: Siti</string>
+    <string name="setup_error_required">Bagian ini perlu diisi.</string>
+    <string name="setup_birth_year_label">Tahun lahir</string>
+    <string name="setup_birth_year_placeholder">Contoh: 1975</string>
+    <string name="setup_birth_year_error">Masukkan tahun lahir antara 1900 dan tahun ini.</string>
+    <string name="setup_sex_label">Jenis kelamin</string>
+    <string name="setup_sex_male">Laki-laki</string>
+    <string name="setup_sex_female">Perempuan</string>
+    <string name="setup_sex_error">Pilih salah satu.</string>
+    <string name="setup_height_label">Tinggi badan</string>
+    <string name="setup_height_unit">cm</string>
+    <string name="setup_height_placeholder">Contoh: 165</string>
+    <string name="setup_height_error">Masukkan tinggi 50-250 cm.</string>
+    <string name="setup_weight_label">Berat badan</string>
+    <string name="setup_weight_unit">kg</string>
+    <string name="setup_weight_placeholder">Contoh: 62</string>
+    <string name="setup_weight_error">Masukkan berat 10-500 kg.</string>
+    <string name="setup_bmi_title">IMT (indeks massa tubuh)</string>
+    <string name="setup_bmi_result">IMT %1$s</string>
+    <string name="setup_bmi_under">Di bawah rentang anjuran</string>
+    <string name="setup_bmi_normal">Dalam rentang anjuran</string>
+    <string name="setup_bmi_over">Di atas rentang anjuran</string>
+    <string name="setup_bmi_obese">Jauh di atas rentang anjuran</string>
+    <string name="setup_bmi_empty">Isi tinggi dan berat badan untuk melihat IMT.</string>
+    <string name="setup_bmi_note">IMT hanya perkiraan dari tinggi dan berat badan, bukan diagnosis.</string>
+
+    <string name="setup_step_diabetes_title">Status diabetes</string>
+    <string name="setup_step_diabetes_intro">Pilih satu. Jawaban ini menentukan apakah fitur perkiraan risiko tersedia untuk Anda.</string>
+    <string name="setup_diabetes_type1_title">Diabetes tipe 1</string>
+    <string name="setup_diabetes_type1_body">Tubuh tidak memproduksi insulin. Biasanya terdiagnosis sejak anak atau remaja.</string>
+    <string name="setup_diabetes_type2_title">Diabetes tipe 2</string>
+    <string name="setup_diabetes_type2_body">Tubuh kurang peka terhadap insulin atau tidak memproduksi cukup insulin.</string>
+    <string name="setup_diabetes_none_title">Tidak terdiagnosis diabetes</string>
+    <string name="setup_diabetes_none_body">Belum pernah didiagnosis diabetes oleh tenaga kesehatan. Fitur perkiraan risiko tersedia untuk Anda.</string>
+    <string name="setup_diabetes_unknown_title">Lebih suka tidak menjawab</string>
+    <string name="setup_diabetes_unknown_body">Pilih ini jika Anda ragu atau tidak ingin menjawab. Fitur perkiraan risiko disembunyikan.</string>
+    <string name="setup_diabetes_error">Pilih salah satu status diabetes.</string>
+    <string name="setup_diabetes_gating_note">Perkiraan risiko hanya tersedia jika Anda memilih \"Tidak terdiagnosis diabetes\".</string>
+    <string name="setup_diabetes_note">Anda dapat mengubah jawaban ini nanti di Profil.</string>
+
+    <string name="setup_step_prefs_title">Tujuan &amp; preferensi</string>
+    <string name="setup_step_prefs_intro">Atur target harian dan cara Anda membaca aplikasi.</string>
+    <string name="setup_water_goal_label">Target air harian</string>
+    <string name="setup_water_goal_unit">ml</string>
+    <string name="setup_water_goal_placeholder">Contoh: 2000</string>
+    <string name="setup_water_goal_error">Masukkan target 100-20000 ml.</string>
+    <string name="setup_steps_goal_label">Target langkah harian</string>
+    <string name="setup_steps_goal_unit">langkah</string>
+    <string name="setup_steps_goal_placeholder">Contoh: 8000</string>
+    <string name="setup_steps_goal_error">Masukkan target 100-100000 langkah.</string>
+    <string name="setup_large_text_title">Teks besar</string>
+    <string name="setup_large_text_body">Perbesar teks agar lebih mudah dibaca.</string>
+    <string name="setup_language_label">Bahasa</string>
+    <string name="setup_language_indonesian">Bahasa Indonesia</string>
+    <string name="setup_language_english">English</string>
+    <string name="setup_language_note">Bahasa dipakai untuk seluruh aplikasi.</string>
+    <string name="setup_prefs_finish">Selesai</string>
+
+    <!-- Core components (prompt 02-02) -->
+    <string name="cd_dismiss">Tutup</string>
+    <string name="medication_taken">Diminum</string>
+    <string name="medication_snooze">Tunda</string>
+    <string name="medication_missed">Terlewat</string>
+    <string name="stat_trend_up">Tren naik</string>
+    <string name="stat_trend_down">Tren turun</string>
+    <string name="stat_trend_flat">Tren stabil</string>
+    <string name="insight_details">Detail</string>
+    <string name="insight_details_expanded">Detail ditampilkan</string>
+    <string name="insight_details_collapsed">Detail disembunyikan</string>
+    <string name="goal_ring_progress">%1$s: %2$d%%</string>
+
+    <!-- Preview-only sample copy (not user-facing app copy) -->
+    <string name="preview_primary_action">Simpan catatan</string>
+    <string name="preview_quick_add_water_glass">1 gelas</string>
+    <string name="preview_quick_add_water_100">+100 ml</string>
+    <string name="preview_quick_add_water_custom">Lainnya</string>
+    <string name="preview_stat_label">Gula darah terakhir</string>
+    <string name="preview_stat_value">126</string>
+    <string name="preview_stat_unit">mg/dL</string>
+    <string name="preview_stat_caption">Dalam rentang target</string>
+    <string name="preview_goal_label">Target air</string>
+    <string name="preview_medication_name">Metformin</string>
+    <string name="preview_medication_time">Dosis berikutnya pukul 19.00</string>
+    <string name="preview_insight_title">Ringkasan minggu ini</string>
+    <string name="preview_insight_body">Rata-rata gula darah Anda stabil dibanding minggu lalu.</string>
+    <string name="preview_insight_details">Rata-rata puasa 112 mg/dL dari 5 hari tercatat.</string>
+    <string name="preview_banner_offline">Anda sedang offline. Catatan akan tersinkron otomatis saat koneksi kembali.</string>
+    <string name="preview_banner_cohort">Ini adalah perkiraan skrining, bukan diagnosis.</string>
+    <string name="preview_field_label">Gula darah</string>
+    <string name="preview_field_unit">mg/dL</string>
+    <string name="preview_field_placeholder">Contoh: 120</string>
+    <string name="preview_field_value">126</string>
+    <string name="preview_field_error_value">700</string>
+    <string name="preview_field_error">Masukkan angka 20–600.</string>
+</resources>
